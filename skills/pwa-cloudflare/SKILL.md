@@ -1,6 +1,6 @@
 ---
 name: pwa-cloudflare
-version: 1.1.0
+version: 1.2.0
 description: Turn a web app into an installable PWA served from a single Cloudflare Worker — manifest, icons, offline service worker, iOS/Safari install prompt, versioned deploys, Web Push and scheduling notifications at a local time of day. Use when adding PWA/offline/"add to home screen" support or time-of-day push reminders, scaffolding a new PWA, consolidating a Pages + Worker split into one Worker, or debugging stale caches, install prompts, or iOS status-bar/safe-area problems.
 ---
 
@@ -43,6 +43,8 @@ Two paths. Decide first, then follow Part 2.
 - The status bar style is **baked in at install time** — changing it later doesn't reach an installed app
 - Honour `env(safe-area-inset-*)` on every full-screen container
 - `touch-action: manipulation`, `overscroll-behavior: none`, size with `dvh` not `vh`
+- **Don't let the document scroll if you have a fixed bar.** iOS sometimes paints a `position: fixed` element at a stale offset while the document scrolls, stranding it mid-screen. Set `html, body { height: 100%; overflow: hidden }` and make a full-width container (`height: 100dvh; overflow-y: auto; overscroll-behavior: contain`) the scroller.
+- With your own scroller, the browser no longer restores the scroll position on Back. Keep a list screen mounted (hidden) while a detail screen is open, and restore its `scrollTop` on return.
 
 ## Sign-in (if you need accounts)
 - Google's **ID token** flow needs only a client ID — **no client secret**

@@ -1,10 +1,14 @@
-/*! skill-asset: pwa.css v1.0.0 (canonical: skills/pwa-cloudflare/assets/pwa.css) */
+/*! skill-asset: pwa.css v1.1.0 (canonical: skills/pwa-cloudflare/assets/pwa.css) */
 /* Mobile/standalone fixes every PWA needs. Merge into the app's stylesheet. */
 
 html, body {
   /* iOS rubber-band scrolling reads as broken in a standalone app, where
      there's no browser chrome for the page to snap back against. */
   overscroll-behavior: none;
+  /* The document never scrolls; .screen does. While the document is the
+     scroller, iOS can paint a fixed bar at a stale offset mid-scroll. */
+  height: 100%;
+  overflow: hidden;
 }
 
 /* Suppress the 300ms double-tap-to-zoom delay so rapid taps register as taps.
@@ -19,6 +23,11 @@ button, .btn, [role="button"], input, select, a {
 .screen {
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
            env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* The scroll container. Full width, so a swipe anywhere scrolls it; centre a
+     narrower column with padding, not with max-width on this element. */
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* A fixed top bar should absorb the top inset ITSELF rather than being pushed
