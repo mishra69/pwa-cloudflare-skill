@@ -27,7 +27,16 @@ skills/pwa-cloudflare/
   SKILL.md          Part 1: a human checklist. Part 2: implementation notes for the agent
   assets/           drop-in files — install prompt, deploy script, icon generator, OIDC verifier
   sync-assets.sh    compare an app's copies against the canonical ones
+skills/build-loop/
+  SKILL.md          how a long-lived app is run with Claude: a spec whose sections expire,
+                    an append-only decision log, tests aimed where bugs escape
+  references/       docs.md (spec tiers, decision entries), testing.md (unit + Playwright e2e)
+  assets/           CLAUDE.md, SPEC.md and decisions.md templates, spec-expired.sh,
+                    e2e server, Playwright config and helpers
 ```
+
+The two skills are independent: `pwa-cloudflare` is the PWA layer, `build-loop` is the
+working method (decide, spec, test, ship, check real data).
 
 ## Using it
 
